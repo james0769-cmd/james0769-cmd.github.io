@@ -1,94 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ZIMU LI</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZIMU LI</title>
+<!-- Inter, Source Serif 4, and JetBrains Mono are used under the SIL Open Font License 1.1. See fonts/Inter-OFL.txt, fonts/SourceSerif4-OFL.txt, and fonts/JetBrainsMono-OFL.txt. -->
+<style>
+@font-face { font-family: "Inter"; src: url("fonts/Inter.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("fonts/SourceSerif4.ttf") format("truetype"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono.ttf") format("truetype"); font-weight: 100 800; font-style: normal; font-display: swap; }
+
+:root {
+  --canvas: #faf9f5;
+  --card: #f5f4ed;
+  --strong: #e8e6dc;
+  --dark: #141413;
+  --charcoal: #30302e;
+  --hairline: #dedcd1;
+  --hairline-dark: #3d3d3a;
+  --ink: #141413;
+  --muted: #5e5d59;
+  --subtle: #87867f;
+  --faint: #b0aea5;
+  --sans: "Inter", system-ui, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+  --mono: "JetBrains Mono", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--canvas); color: var(--ink); }
+body { font-family: var(--sans); font-size: 17px; line-height: 25.5px; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 80px; }
+
+/* nav */
+.nav { height: 84px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.nav-left, .nav-right { display: flex; gap: 8px; }
+.nav-right { justify-content: flex-end; }
+.wordmark { font-family: var(--sans); font-weight: 700; font-size: 20px; letter-spacing: 0.06em; }
+.pill { display: inline-flex; align-items: center; height: 28px; padding: 0 14px; border-radius: 9999px; background: var(--card); border: 1px solid var(--strong); font-size: 13px; line-height: 20px; letter-spacing: 0.13px; color: var(--hairline-dark); }
+.pill.active { background: var(--strong); border-color: var(--hairline); color: var(--charcoal); }
+
+/* hero statement */
+/* Vertical padding only. A padding shorthand here would wipe the side
+   padding from .wrap, because .hero.wrap shares one element. */
+.hero { padding-top: 112px; padding-bottom: 120px; }
+.statement { margin: 0; max-width: 1100px; font-size: 56px; line-height: 64px; letter-spacing: -0.56px; font-family: var(--serif); font-weight: 400; }
+.statement .lead { font-family: var(--sans); font-weight: 600; }
+.hero-meta { margin-top: 40px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* sections */
+.section { display: grid; grid-template-columns: 300px 1fr; column-gap: 24px; padding-bottom: 96px; border-top: 1px solid var(--ink); }
+.label { font-family: var(--mono); font-size: 13px; line-height: 20px; letter-spacing: 0.13px; text-transform: uppercase; color: var(--muted); padding-top: 26px; }
+.entries { }
+.entry { padding: 24px 0 40px; }
+.entry + .entry { border-top: 1px solid var(--hairline); }
+.entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+.entry-title { margin: 0; font-family: var(--sans); font-weight: 700; font-size: 26px; line-height: 31px; }
+.date { font-size: 15px; line-height: 22px; color: var(--muted); white-space: nowrap; }
+.role { margin: 8px 0 0; font-family: var(--serif); font-size: 21px; line-height: 31px; }
+.meta { margin: 6px 0 0; font-size: 15px; line-height: 22px; color: var(--muted); }
+.prose { margin: 20px 0 0; padding: 0; list-style: none; font-family: var(--serif); font-size: 17px; line-height: 27px; max-width: 760px; }
+.prose li { position: relative; padding-left: 20px; margin-top: 10px; }
+.prose li::before { content: ""; position: absolute; left: 0; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+
+/* skills */
+.skills { margin: 0; padding: 0; }
+.skill-row { display: grid; grid-template-columns: 260px 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--hairline); }
+.entries .skill-row:first-child { border-top: 0; padding-top: 24px; }
+.skill-name { font-weight: 700; font-size: 16px; line-height: 24px; }
+.skill-val { font-family: var(--serif); font-size: 17px; line-height: 25.5px; }
+
+/* footer */
+.footer { background: var(--dark); color: var(--subtle); }
+.footer .wrap { padding-top: 64px; padding-bottom: 48px; }
+.footer-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-bottom: 48px; }
+.footer-name { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: 1; color: var(--canvas); }
+.btn { display: inline-flex; align-items: center; height: 36px; padding: 0 24px; border-radius: 10px; background: var(--canvas); color: var(--ink); font-size: 15px; }
+.footer-bottom { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; border-top: 1px solid var(--hairline-dark); padding-top: 20px; font-size: 13px; line-height: 20px; letter-spacing: 0.13px; }
+
+@media (max-width: 767px) {
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .nav { height: 64px; grid-template-columns: 1fr auto; }
+  .nav-left { display: none; }
+  .hero { padding-top: 56px; padding-bottom: 72px; }
+  .statement { font-size: 34px; line-height: 40px; letter-spacing: -0.34px; }
+  .section { grid-template-columns: 1fr; gap: 0; padding-bottom: 64px; }
+  .label { padding: 16px 0 4px; }
+  .entry-head { flex-direction: column; gap: 4px; }
+  .entry-title { font-size: 22px; line-height: 27px; }
+  .skill-row { grid-template-columns: 1fr; gap: 4px; }
+  .footer-top { flex-direction: column; align-items: flex-start; }
+  .footer-name { font-size: 44px; }
+}
+</style>
 </head>
 <body>
-  <main class="cv">
 
-    <header class="cv-header">
-      <h1 class="name">ZIMU LI</h1>
-      <ul class="contact">
-        <li>Email: <a href="mailto:jame.lee0769@icloud.com">jame.lee0769@icloud.com</a></li>
-        <li>Shenzhen, Guangdong, China</li>
-      </ul>
-    </header>
+<header class="nav wrap">
+  <nav class="nav-left" aria-label="Sections">
+    <a class="pill active" href="#education">Education</a>
+    <a class="pill" href="#internship">Internship</a>
+    <a class="pill" href="#research">Research</a>
+    <a class="pill" href="#skills">Skills</a>
+  </nav>
+  <div class="wordmark">ZIMU LI</div>
+  <div class="nav-right">
+    <a class="pill" href="mailto:jame.lee0769@icloud.com">Email</a>
+  </div>
+</header>
 
-    <section class="cv-section" aria-labelledby="education">
-      <h2 id="education" class="section-title">Education</h2>
+<main>
+  <section class="hero wrap">
+    <h1 class="statement"><span class="lead">Zimu Li.</span> An undergraduate in Electronic and Computer Engineering at Shenzhen MSU-BIT University, with research experience in auditory evaluation of audio large language models.</h1>
+    <div class="hero-meta">
+      <span class="pill">Shenzhen, Guangdong, China</span>
+      <a class="pill" href="mailto:jame.lee0769@icloud.com">jame.lee0769@icloud.com</a>
+    </div>
+  </section>
 
+  <section class="section wrap" id="education" aria-labelledby="l-edu">
+    <div class="label" id="l-edu">Education</div>
+    <div class="entries">
       <article class="entry">
         <div class="entry-head">
-          <h3 class="entry-title">Shenzhen MSU-BIT University</h3>
-          <p class="entry-date">Aug 2023 – Jun 2027 (Expected)</p>
+          <h2 class="entry-title">Shenzhen MSU-BIT University</h2>
+          <p class="date">Aug 2023 – Jun 2027 (Expected)</p>
         </div>
-        <p>B.Eng. in Electronic and Computer Engineering</p>
-        <p>Third-class Scholarship (2026)</p>
-        <p>Relevant Coursework: Machine Learning, Artificial Intelligence, Signals and Systems, Information Theory and Coding, Computer Organization, Operating Systems, Computer Networks</p>
-        <p>GPA: 3.54/4.0</p>
+        <p class="role">B.Eng. in Electronic and Computer Engineering</p>
+        <p class="meta">Third-class Scholarship (2026) · GPA: 3.54/4.0</p>
+        <p class="meta">Relevant Coursework: Machine Learning, Artificial Intelligence, Signals and Systems, Information Theory and Coding, Computer Organization, Operating Systems, Computer Networks</p>
       </article>
-    </section>
+    </div>
+  </section>
 
-    <section class="cv-section" aria-labelledby="internship">
-      <h2 id="internship" class="section-title">Internship Experience</h2>
-
+  <section class="section wrap" id="internship" aria-labelledby="l-int">
+    <div class="label" id="l-int">Internship Experience</div>
+    <div class="entries">
       <article class="entry">
         <div class="entry-head">
-          <h3 class="entry-title">The Chinese University of Hong Kong, Shenzhen</h3>
-          <p class="entry-date">May 2026 – Oct. 2026</p>
+          <h2 class="entry-title">The Chinese University of Hong Kong, Shenzhen</h2>
+          <p class="date">May 2026 – Oct. 2026</p>
         </div>
-        <p>School of Data Science, Research Assistant, advised by Asst. Prof. Benyou Wang</p>
-        <ul class="bullets">
+        <p class="role">School of Data Science, Research Assistant, advised by Asst. Prof. Benyou Wang</p>
+        <ul class="prose">
           <li>Contributed to the development of an auditory evaluation framework for audio LLMs, covering spatial perception, speaker tracking, environmental sound, and temporal perception.</li>
           <li>Conducted pilot experiments and constructed benchmark datasets using controlled speech synthesis and existing speech corpora, with counterbalanced protocols to mitigate positional and linguistic biases.</li>
           <li>Implemented an automated evaluation pipeline and conducted systematic experiments across multiple audio LLMs to investigate their auditory capabilities and limitations.</li>
           <li>Developed an experimental platform for evaluating model performance on young children’s speech.</li>
         </ul>
       </article>
-    </section>
+    </div>
+  </section>
 
-    <section class="cv-section" aria-labelledby="research">
-      <h2 id="research" class="section-title">Research Experience</h2>
-
+  <section class="section wrap" id="research" aria-labelledby="l-res">
+    <div class="label" id="l-res">Research Experience</div>
+    <div class="entries">
       <article class="entry">
         <div class="entry-head">
-          <h3 class="entry-title">Knowledge Coverage and Diversity in Large Language Models</h3>
+          <h2 class="entry-title">Knowledge Coverage and Diversity in Large Language Models</h2>
         </div>
-        <ul class="bullets">
+        <ul class="prose">
           <li>Investigated the knowledge coverage of mainstream LLMs in underrepresented cultural domains, focusing on Miao ethnic culture and traditional medicine.</li>
           <li>Implemented a single-token cross-entropy evaluation pipeline and conducted preliminary comparative experiments between general and domain-specific knowledge.</li>
           <li>Currently developing a structured knowledge taxonomy and a literature-based benchmark for systematic evaluation.</li>
         </ul>
       </article>
-
       <article class="entry">
         <div class="entry-head">
-          <h3 class="entry-title">BlotTrace: Pixel-level Forgery Localization in Western Blot Images</h3>
-          <p class="entry-date">Nov 2025 – Present</p>
+          <h2 class="entry-title">BlotTrace: Pixel-level Forgery Localization in Western Blot Images</h2>
+          <p class="date">Nov 2025 – Present</p>
         </div>
-        <p>Shenzhen MSU-BIT University, Advised by Prof. Shunquan Tan</p>
-        <ul class="bullets">
+        <p class="role">Shenzhen MSU-BIT University, Advised by Prof. Shunquan Tan</p>
+        <ul class="prose">
           <li>Constructed a pixel-level forgery localization dataset and an automated data synthesis pipeline covering copy-move, removal, and splicing manipulations, with deduplication, dataset splitting, and data leakage auditing.</li>
           <li>Investigated local forgery localization using a lightweight U-Net, reproduced MVSS-Net, and established a unified model training and comparative experimentation pipeline.</li>
           <li>Established an evaluation framework covering pixel-level localization, image-level detection, false positive rates, and robustness under seven image post-processing conditions.</li>
         </ul>
       </article>
-    </section>
+    </div>
+  </section>
 
-    <section class="cv-section" aria-labelledby="skills">
-      <h2 id="skills" class="section-title">Skills</h2>
+  <section class="section wrap" id="skills" aria-labelledby="l-ski">
+    <div class="label" id="l-ski">Skills</div>
+    <div class="entries skills">
+      <div class="skill-row"><div class="skill-name">Research</div><div class="skill-val">Benchmark design, controlled experiments, dataset construction, multimodal LLM evaluation.</div></div>
+      <div class="skill-row"><div class="skill-name">Programming &amp; Deep Learning</div><div class="skill-val">Python, PyTorch, Hugging Face Transformers, LoRA fine-tuning.</div></div>
+      <div class="skill-row"><div class="skill-name">Tools &amp; Environment</div><div class="skill-val">Linux, Git, SSH, Docker, remote GPU computing.</div></div>
+      <div class="skill-row"><div class="skill-name">Languages</div><div class="skill-val">Chinese (native), English (IELTS 6.5), Russian (basic).</div></div>
+    </div>
+  </section>
+</main>
 
-      <ul class="bullets skills">
-        <li><strong>Research:</strong> Benchmark design, controlled experiments, dataset construction, multimodal LLM evaluation.</li>
-        <li><strong>Programming &amp; Deep Learning:</strong> Python, PyTorch, Hugging Face Transformers, LoRA fine-tuning.</li>
-        <li><strong>Tools &amp; Environment:</strong> Linux, Git, SSH, Docker, remote GPU computing.</li>
-        <li><strong>Languages:</strong> Chinese (native), English (IELTS 6.5), Russian (basic).</li>
-      </ul>
-    </section>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <p class="footer-name">Zimu Li</p>
+      <a class="btn" href="mailto:jame.lee0769@icloud.com">Get in touch →</a>
+    </div>
+    <div class="footer-bottom">
+      <span>jame.lee0769@icloud.com</span>
+      <span>Shenzhen, Guangdong, China</span>
+    </div>
+  </div>
+</footer>
 
-  </main>
 </body>
 </html>
