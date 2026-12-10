@@ -42,13 +42,15 @@ a { color: inherit; text-decoration: none; }
 .pill.active { background: var(--strong); border-color: var(--hairline); color: var(--charcoal); }
 
 /* hero statement */
-.hero { padding: 112px 0 120px; }
+/* Vertical padding only. A padding shorthand here would wipe the side
+   padding from .wrap, because .hero.wrap shares one element. */
+.hero { padding-top: 112px; padding-bottom: 120px; }
 .statement { margin: 0; max-width: 1100px; font-size: 56px; line-height: 64px; letter-spacing: -0.56px; font-family: var(--serif); font-weight: 400; }
 .statement .lead { font-family: var(--sans); font-weight: 600; }
 .hero-meta { margin-top: 40px; display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* sections */
-.section { display: grid; grid-template-columns: 300px 1fr; column-gap: 24px; padding: 0 0 96px; border-top: 1px solid var(--ink); }
+.section { display: grid; grid-template-columns: 300px 1fr; column-gap: 24px; padding-bottom: 96px; border-top: 1px solid var(--ink); }
 .label { font-family: var(--mono); font-size: 13px; line-height: 20px; letter-spacing: 0.13px; text-transform: uppercase; color: var(--muted); padding-top: 26px; }
 .entries { }
 .entry { padding: 24px 0 40px; }
@@ -78,10 +80,10 @@ a { color: inherit; text-decoration: none; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; border-top: 1px solid var(--hairline-dark); padding-top: 20px; font-size: 13px; line-height: 20px; letter-spacing: 0.13px; }
 
 @media (max-width: 767px) {
-  .wrap { padding: 0 20px; }
+  .wrap { padding-left: 20px; padding-right: 20px; }
   .nav { height: 64px; grid-template-columns: 1fr auto; }
   .nav-left { display: none; }
-  .hero { padding: 56px 0 72px; }
+  .hero { padding-top: 56px; padding-bottom: 72px; }
   .statement { font-size: 34px; line-height: 40px; letter-spacing: -0.34px; }
   .section { grid-template-columns: 1fr; gap: 0; padding-bottom: 64px; }
   .label { padding: 16px 0 4px; }
