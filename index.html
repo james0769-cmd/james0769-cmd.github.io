@@ -81,7 +81,7 @@ a { color: inherit; text-decoration: none; }
 .brand-strip { padding-bottom: 64px; }
 .brand-row { display: flex; justify-content: space-between; align-items: center; }
 .brand-row svg { display: block; flex: none; fill: currentColor; fill-rule: evenodd; }
-.brand-row[aria-hidden], .brand-toggle { display: none; }
+.brand-row[aria-hidden] { display: none; }
 @keyframes brand-scroll { to { transform: translateX(-100%); } }
 @media (max-width: 1200px) {
   .brand-strip { padding-bottom: 48px; }
@@ -90,10 +90,6 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 1200px) and (prefers-reduced-motion: no-preference) {
   .brand-strip.ready { display: flex; overflow: hidden; mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent); }
   .ready .brand-row { display: flex; flex: none; flex-wrap: nowrap; gap: 48px; padding-right: 48px; animation: brand-scroll 48s linear infinite; }
-  .brand-toggle { display: inline-grid; place-items: center; vertical-align: middle; width: 32px; height: 32px; margin-left: 8px; background: transparent; border: 1px solid var(--hairline); border-radius: 50%; color: inherit; cursor: pointer; }
-  .brand-toggle::before { content: ""; width: 4px; height: 10px; border-inline: 2px solid; }
-  .brand-toggle[aria-pressed="true"]::before { width: 0; height: 0; border: 6px solid transparent; border-left: 9px solid; border-right: 0; margin-left: 2px; }
-  .brand-strip.paused .brand-row { animation-play-state: paused; }
 }
 
 /* footer */
@@ -304,15 +300,6 @@ SOFTWARE.
   const copy = strip.firstElementChild.cloneNode(true);
   copy.setAttribute('aria-hidden', 'true');
   strip.append(copy);
-  const pause = document.createElement('button');
-  pause.type = 'button';
-  pause.className = 'brand-toggle';
-  pause.setAttribute('aria-label', 'Pause logo scrolling');
-  pause.setAttribute('aria-pressed', 'false');
-  pause.addEventListener('click', () => {
-    pause.setAttribute('aria-pressed', String(strip.classList.toggle('paused')));
-  });
-  document.getElementById('brand-title').append(pause);
   strip.classList.add('ready');
 </script>
 </body>
